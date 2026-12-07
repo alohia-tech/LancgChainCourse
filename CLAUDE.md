@@ -17,9 +17,10 @@ A LangChain (v1) learning project. The real work lives in the numbered Jupyter n
 
 ## Notebook conventions
 
-- Each notebook starts with `load_dotenv()` and copies keys from `.env` into `os.environ`. `.env` currently defines `Google_API_KEY`, `Groq_API_KEY` and `OpenAI_API_KEY` (mixed case), while the code reads names such as `GOOGLE_API_KEY`/`GROQ_API_KEY`. That only works because Windows env vars are case-insensitive, and it would break on Linux/macOS.
+- Each notebook starts with `load_dotenv()` and copies keys from `.env` into `os.environ`. `.env` currently defines `Google_API_KEY`, `Groq_API_KEY` and `OpenAI_API_KEY` (mixed case). The notebooks read both those names and upper-case ones such as `GOOGLE_API_KEY`/`GROQ_API_KEY`. That only works because Windows env vars are case-insensitive, and it would break on Linux/macOS.
 - Models are created with `init_chat_model("<provider>:<model>")`, for example `google_genai:gemini-3.5-flash-lite` or `groq:openai/gpt-oss-120b`. Some cells also show the provider classes directly (`ChatGoogleGenerativeAI`, `ChatGroq`), using `getpass` for keys.
 - Agents use `langchain.agents.create_agent` with plain Python functions as tools. Tools for direct model use are written with `@tool` plus `model.bind_tools([...])`.
+- For a cell-by-cell explanation of a notebook, use the project subagent `notebook-explainer` (`.claude/agents/notebook-explainer.md`). It only reads files.
 - Cells call live LLM APIs. Running them needs valid keys and network access and costs money.
 
 ## Version control (always)
